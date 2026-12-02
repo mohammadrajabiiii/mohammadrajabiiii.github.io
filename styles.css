@@ -1333,6 +1333,8 @@ footer {
   inset: auto 0 0;
   height: clamp(10rem, 28vh, 15rem);
   pointer-events: none;
+  opacity: 1;
+  transition: opacity 280ms ease;
 }
 
 .page-bottom-blur::before,
