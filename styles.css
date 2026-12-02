@@ -177,9 +177,9 @@ footer a {
   margin-left: 6px;
 }
 
-.weather-icon {
+ .footer-weather .weather-icon {
   font-family: "Material Symbols Outlined";
-  font-size: 9px;
+  font-size: 12px;
   line-height: 1;
   font-weight: normal;
   font-style: normal;
@@ -623,6 +623,7 @@ footer {
     justify-content: start;
   }
 
+  .footer-separator,
   .footer-time,
   .footer-weather {
     display: none;
