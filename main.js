@@ -182,3 +182,25 @@ document.querySelectorAll('.dish').forEach(function (dish) {
     dish.setAttribute('aria-pressed', open);
   });
 });
+
+// add a subtle progressive blur at the viewport bottom on long pages
+(function () {
+  var blur;
+  function updateBottomBlur() {
+    var isLongPage = document.documentElement.scrollHeight > window.innerHeight + 160;
+    if (isLongPage && !blur) {
+      blur = document.createElement('div');
+      blur.className = 'page-bottom-blur';
+      blur.setAttribute('aria-hidden', 'true');
+      blur.innerHTML = '<span></span><span></span><span></span>';
+      document.body.appendChild(blur);
+    } else if (!isLongPage && blur) {
+      blur.remove();
+      blur = null;
+    }
+  }
+  window.addEventListener('load', updateBottomBlur);
+  window.addEventListener('resize', updateBottomBlur);
+  updateBottomBlur();
+})();
+
