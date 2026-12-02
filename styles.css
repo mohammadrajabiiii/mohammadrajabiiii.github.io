@@ -1331,7 +1331,7 @@ footer {
   position: fixed;
   z-index: 20;
   inset: auto 0 0;
-  height: 4rem;
+  height: 6rem;
   pointer-events: none;
 }
 
@@ -1342,39 +1342,71 @@ footer {
   inset: 0;
   -webkit-backdrop-filter: blur(var(--blur));
   backdrop-filter: blur(var(--blur));
-  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 var(--start), #000 var(--end), transparent);
-  mask-image: linear-gradient(to bottom, transparent, #000 var(--start), #000 var(--end), transparent);
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgba(0, 0, 0, 0.08) var(--start),
+    rgba(0, 0, 0, 0.55) var(--middle),
+    #000 var(--end),
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgba(0, 0, 0, 0.08) var(--start),
+    rgba(0, 0, 0, 0.55) var(--middle),
+    #000 var(--end),
+    transparent 100%
+  );
 }
 
 .page-bottom-blur::before {
   content: "";
   --blur: 0.5px;
   --start: 18%;
-  --end: 42%;
+  --middle: 48%;
+  --end: 78%;
 }
 
 .page-bottom-blur span:nth-child(1) {
   --blur: 1px;
-  --start: 34%;
-  --end: 58%;
+  --start: 25%;
+  --middle: 52%;
+  --end: 82%;
 }
 
 .page-bottom-blur span:nth-child(2) {
   --blur: 1.5px;
-  --start: 50%;
-  --end: 74%;
+  --start: 34%;
+  --middle: 60%;
+  --end: 88%;
 }
 
 .page-bottom-blur span:nth-child(3) {
   --blur: 2.5px;
-  --start: 66%;
-  --end: 90%;
+  --start: 43%;
+  --middle: 68%;
+  --end: 92%;
+}
+
+.page-bottom-blur span:nth-child(4) {
+  --blur: 4px;
+  --start: 52%;
+  --middle: 76%;
+  --end: 96%;
+}
+
+.page-bottom-blur span:nth-child(5) {
+  --blur: 6px;
+  --start: 62%;
+  --middle: 84%;
+  --end: 100%;
 }
 
 .page-bottom-blur::after {
   content: "";
-  --blur: 4px;
-  --start: 82%;
+  --blur: 8px;
+  --start: 72%;
+  --middle: 90%;
   --end: 100%;
 }
-
