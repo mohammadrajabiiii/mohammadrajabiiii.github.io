@@ -1467,3 +1467,19 @@ footer {
   --middle: 84%;
   --end: 100%;
 }
+
+
+/* Hand-drawn image dividers */
+.image-divider {
+  display: block;
+  height: auto;
+  margin: calc(var(--lh) * 2) auto;
+}
+
+.image-divider--liedown {
+  width: 117px;
+}
+
+.image-divider--dashes {
+  width: 56px;
+}
