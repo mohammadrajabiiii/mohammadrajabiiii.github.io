@@ -213,3 +213,64 @@ document.querySelectorAll('.dish').forEach(function (dish) {
   updateBottomBlur();
 })();
 
+
+
+// Tehran footer clock and weather
+(function () {
+  var timeEl = document.getElementById('tehran-time');
+  var weatherEl = document.getElementById('footer-weather');
+  if (!timeEl || !weatherEl) return;
+
+  function updateTime() {
+    var parts = new Intl.DateTimeFormat('en-GB', {
+      timeZone: 'Asia/Tehran',
+      hour: '2-digit',
+      minute: '2-digit',
+      hourCycle: 'h23'
+    }).formatToParts(new Date());
+    var hour = parts.find(function (part) { return part.type === 'hour'; }).value;
+    var minute = parts.find(function (part) { return part.type === 'minute'; }).value;
+    timeEl.innerHTML = hour + '<span class="time-colon">:</span>' + minute;
+  }
+
+  function updateWeather() {
+    var url = 'https://api.open-meteo.com/v1/forecast?latitude=35.6895&longitude=51.3890&current=temperature_2m,weather_code&timezone=Asia%2FTehran';
+    fetch(url)
+      .then(function (response) {
+        if (!response.ok) throw new Error('Weather request failed');
+        return response.json();
+      })
+      .then(function (data) {
+        var current = data.current;
+        var temperature = current.temperature_2m;
+        var code = current.weather_code;
+        var state, icon;
+
+        if (temperature >= 30) {
+          state = 'Hot'; icon = 'thermometer_alert';
+        } else if (temperature <= 8) {
+          state = 'Cold'; icon = 'snowflake';
+        } else if (code === 0) {
+          state = 'Clear'; icon = 'clear_day';
+        } else if ([1, 2, 3, 45, 48].indexOf(code) !== -1) {
+          state = 'Cloudy'; icon = 'cloud';
+        } else if ([71, 73, 75, 77, 85, 86].indexOf(code) !== -1) {
+          state = 'Snowy'; icon = 'weather_snowy';
+        } else {
+          state = 'Rainy'; icon = 'rainy';
+        }
+
+        weatherEl.querySelector('.weather-icon').textContent = icon;
+        weatherEl.querySelector('.weather-label').textContent = state;
+        weatherEl.setAttribute('aria-label', 'Tehran weather: ' + state + ', ' + Math.round(temperature) + ' degrees Celsius');
+      })
+      .catch(function () {
+        weatherEl.hidden = true;
+      });
+  }
+
+  updateTime();
+  updateWeather();
+  window.setInterval(updateTime, 15000);
+  window.setInterval(updateWeather, 30 * 60 * 1000);
+})();
