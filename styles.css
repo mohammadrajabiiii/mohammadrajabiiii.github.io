@@ -148,6 +148,51 @@ footer a {
   margin-left: auto;
 }
 
+.footer-meta {
+  display: flex;
+  align-items: center;
+  white-space: nowrap;
+}
+
+.footer-time {
+  margin-left: 0.45em;
+  font-variant-numeric: tabular-nums;
+}
+
+.time-colon {
+  animation: footer-colon-blink 1s steps(1, end) infinite;
+}
+
+@keyframes footer-colon-blink {
+  50% { opacity: 0; }
+}
+
+.footer-weather {
+  display: inline-flex;
+  align-items: center;
+  margin-left: 6px;
+}
+
+.weather-icon {
+  font-family: "Material Symbols Outlined";
+  font-size: 16px;
+  line-height: 1;
+  font-weight: normal;
+  font-style: normal;
+  letter-spacing: normal;
+  text-transform: none;
+  white-space: nowrap;
+  direction: ltr;
+  -webkit-font-feature-settings: "liga";
+  -webkit-font-smoothing: antialiased;
+  font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 24;
+  margin-right: 6px;
+}
+
+.footer-weather .weather-label {
+  line-height: 1;
+}
+
 /* pushed to the far right */
 
 /* ============================================================
@@ -572,6 +617,11 @@ footer {
   body {
     padding-top: 2em;
     justify-content: start;
+  }
+
+  .footer-time,
+  .footer-weather {
+    display: none;
   }
 
   footer {
