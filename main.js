@@ -192,7 +192,7 @@ document.querySelectorAll('.dish').forEach(function (dish) {
       blur = document.createElement('div');
       blur.className = 'page-bottom-blur';
       blur.setAttribute('aria-hidden', 'true');
-      blur.innerHTML = '<span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>';
+      blur.innerHTML = '<span></span><span></span><span></span><span></span><span></span>';
       document.body.appendChild(blur);
     } else if (!isLongPage && blur) {
       blur.remove();
