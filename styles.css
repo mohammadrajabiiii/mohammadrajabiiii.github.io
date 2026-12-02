@@ -154,8 +154,12 @@ footer a {
   white-space: nowrap;
 }
 
+.footer-separator {
+  margin: 0 0.45em;
+}
+
 .footer-time {
-  margin-left: 0.45em;
+  margin-left: 0;
   font-variant-numeric: tabular-nums;
 }
 
