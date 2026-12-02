@@ -187,7 +187,9 @@ document.querySelectorAll('.dish').forEach(function (dish) {
 (function () {
   var blur;
   function updateBottomBlur() {
-    var isLongPage = document.documentElement.scrollHeight > window.innerHeight + 160;
+    var doc = document.documentElement;
+    var isLongPage = doc.scrollHeight > window.innerHeight + 160;
+
     if (isLongPage && !blur) {
       blur = document.createElement('div');
       blur.className = 'page-bottom-blur';
@@ -198,9 +200,16 @@ document.querySelectorAll('.dish').forEach(function (dish) {
       blur.remove();
       blur = null;
     }
+
+    if (blur) {
+      var distanceFromBottom = doc.scrollHeight - (window.scrollY + window.innerHeight);
+      blur.style.opacity = distanceFromBottom <= 12 ? '0' : '1';
+    }
   }
+
   window.addEventListener('load', updateBottomBlur);
   window.addEventListener('resize', updateBottomBlur);
+  window.addEventListener('scroll', updateBottomBlur, { passive: true });
   updateBottomBlur();
 })();
 
