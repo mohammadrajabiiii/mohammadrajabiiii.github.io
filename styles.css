@@ -1331,110 +1331,82 @@ footer {
   position: fixed;
   z-index: 20;
   inset: auto 0 0;
-  height: clamp(9rem, 24vh, 13rem);
+  height: clamp(10rem, 28vh, 15rem);
   pointer-events: none;
 }
 
 .page-bottom-blur::before,
 .page-bottom-blur::after,
 .page-bottom-blur span {
+  content: "";
   position: absolute;
   inset: 0;
+  background: transparent;
   -webkit-backdrop-filter: blur(var(--blur));
   backdrop-filter: blur(var(--blur));
   -webkit-mask-image: linear-gradient(
     to bottom,
     transparent 0%,
-    rgba(0, 0, 0, 0.04) var(--start),
-    rgba(0, 0, 0, 0.22) var(--middle),
-    rgba(0, 0, 0, 0.72) var(--end),
+    rgba(0, 0, 0, 0.025) var(--start),
+    rgba(0, 0, 0, 0.16) var(--middle),
+    rgba(0, 0, 0, 0.58) var(--end),
     #000 100%
   );
   mask-image: linear-gradient(
     to bottom,
     transparent 0%,
-    rgba(0, 0, 0, 0.04) var(--start),
-    rgba(0, 0, 0, 0.22) var(--middle),
-    rgba(0, 0, 0, 0.72) var(--end),
+    rgba(0, 0, 0, 0.025) var(--start),
+    rgba(0, 0, 0, 0.16) var(--middle),
+    rgba(0, 0, 0, 0.58) var(--end),
     #000 100%
   );
 }
 
 .page-bottom-blur::before {
-  content: "";
-  --blur: 0.5px;
+  --blur: 1px;
+  --start: 2%;
+  --middle: 35%;
+  --end: 72%;
+}
+
+.page-bottom-blur span:nth-child(1) {
+  --blur: 2px;
   --start: 8%;
   --middle: 42%;
   --end: 78%;
 }
 
-.page-bottom-blur span:nth-child(1) {
-  --blur: 1px;
-  --start: 12%;
-  --middle: 46%;
+.page-bottom-blur span:nth-child(2) {
+  --blur: 3px;
+  --start: 14%;
+  --middle: 48%;
   --end: 82%;
 }
 
-.page-bottom-blur span:nth-child(2) {
-  --blur: 2px;
-  --start: 18%;
-  --middle: 52%;
+.page-bottom-blur span:nth-child(3) {
+  --blur: 5px;
+  --start: 22%;
+  --middle: 56%;
   --end: 86%;
 }
 
-.page-bottom-blur span:nth-child(3) {
-  --blur: 3.5px;
-  --start: 24%;
-  --middle: 58%;
-  --end: 90%;
-}
-
 .page-bottom-blur span:nth-child(4) {
-  --blur: 6px;
+  --blur: 8px;
   --start: 32%;
   --middle: 64%;
-  --end: 94%;
+  --end: 91%;
 }
 
 .page-bottom-blur span:nth-child(5) {
-  --blur: 10px;
-  --start: 42%;
-  --middle: 72%;
-  --end: 97%;
-}
-
-.page-bottom-blur span:nth-child(6) {
-  --blur: 15px;
-  --start: 54%;
-  --middle: 82%;
-  --end: 100%;
-}
-
-/* Subtle RGB-like separation in the most defocused area */
-.page-bottom-blur span:nth-child(7),
-.page-bottom-blur span:nth-child(8) {
-  --blur: 5px;
-  --start: 58%;
-  --middle: 78%;
-  --end: 100%;
-}
-
-.page-bottom-blur span:nth-child(7) {
-  transform: translateX(-1.5px);
-  background: rgba(35, 85, 255, 0.12);
-  mix-blend-mode: screen;
-}
-
-.page-bottom-blur span:nth-child(8) {
-  transform: translateX(1.5px);
-  background: rgba(255, 45, 95, 0.09);
-  mix-blend-mode: screen;
+  --blur: 12px;
+  --start: 44%;
+  --middle: 74%;
+  --end: 96%;
 }
 
 .page-bottom-blur::after {
-  content: "";
-  --blur: 19px;
-  --start: 66%;
-  --middle: 86%;
+  --blur: 16px;
+  --start: 56%;
+  --middle: 84%;
   --end: 100%;
 }
