@@ -1485,9 +1485,11 @@ footer {
 }
 
 
-/* The fixed viewport blur is unreliable with mobile browser chrome. */
+/* Keep the bottom blur aligned with the dynamically visible mobile viewport. */
 @media (max-width: 600px) {
   .page-bottom-blur {
-    display: none;
+    display: block;
+    bottom: env(safe-area-inset-bottom, 0px);
+    height: clamp(6rem, 18dvh, 9rem);
   }
 }
