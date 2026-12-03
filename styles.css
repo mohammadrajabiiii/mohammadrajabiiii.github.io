@@ -1534,7 +1534,7 @@ footer {
   list-style: none;
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  align-items: start;
+  align-items: center;
   gap: 1.2em;
   margin: 0;
   padding: 0;
@@ -1546,6 +1546,13 @@ footer {
   height: auto;
   object-fit: contain;
   border-radius: 4px;
+}
+
+.books-grid li,
+.books-grid a {
+  display: flex;
+  justify-content: center;
+  align-items: center;
 }
 
 @media (max-width: 600px) {
