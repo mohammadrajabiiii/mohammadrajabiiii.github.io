@@ -265,8 +265,39 @@ footer a {
 /* ============================================================
    INFO / CV PAGE
    ============================================================ */
+/* Now page: consistent spacing between section labels and their content */
 .now-page .label {
   border-top: 0;
+  padding-top: 0;
+  margin: calc(var(--lh) * 1.5) 0 0.5em;
+}
+
+.now-page .post-title + .label {
+  margin-top: 0;
+}
+
+.now-page .label + .post-list {
+  margin: 0 0 var(--lh);
+}
+
+.now-page .label + .now-books {
+  margin: 0 0 var(--lh);
+}
+
+.now-page .label + .tracks {
+  margin: 0 0 var(--lh);
+}
+
+.now-page .post-date {
+  margin: calc(var(--lh) * 1.5) 0 0;
+}
+
+.now-page .image-divider {
+  margin: calc(var(--lh) * 1.5) auto;
+}
+
+.now-page .image-divider + .label {
+  margin-top: 0;
 }
 
 .label {
