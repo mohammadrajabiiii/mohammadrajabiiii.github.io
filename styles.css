@@ -1485,10 +1485,11 @@ footer {
 }
 
 
-/* On phones, JavaScript extends the blur to the layout viewport's bottom. */
+/* Mobile Safari: use a scroll-positioned layer instead of fixed positioning. */
 @media (max-width: 600px) {
   .page-bottom-blur {
-    display: block;
+    position: absolute;
+    inset: auto 0 auto;
     height: clamp(6rem, 18dvh, 9rem);
   }
 }
