@@ -1485,11 +1485,10 @@ footer {
 }
 
 
-/* Keep the bottom blur aligned with the dynamically visible mobile viewport. */
+/* On phones, JavaScript extends the blur to the layout viewport's bottom. */
 @media (max-width: 600px) {
   .page-bottom-blur {
     display: block;
-    bottom: env(safe-area-inset-bottom, 0px);
     height: clamp(6rem, 18dvh, 9rem);
   }
 }
