@@ -1483,3 +1483,11 @@ footer {
 .image-divider--dashes {
   width: 56px;
 }
+
+
+/* The fixed viewport blur is unreliable with mobile browser chrome. */
+@media (max-width: 600px) {
+  .page-bottom-blur {
+    display: none;
+  }
+}
