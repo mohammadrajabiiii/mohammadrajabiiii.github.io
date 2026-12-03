@@ -205,13 +205,15 @@ document.querySelectorAll('.dish').forEach(function (dish) {
       var distanceFromBottom = doc.scrollHeight - (window.scrollY + window.innerHeight);
       blur.style.opacity = distanceFromBottom <= 12 ? '0' : '1';
 
-      // Mobile browser chrome can shrink the visual viewport while the page
-      // continues behind it. Extend the fixed blur to the layout viewport edge.
-      if (window.visualViewport && window.matchMedia('(max-width: 600px)').matches) {
-        var viewport = window.visualViewport;
-        var viewportGap = Math.max(0, doc.clientHeight - (viewport.offsetTop + viewport.height));
-        blur.style.bottom = (-viewportGap) + 'px';
+      // On phones, position the blur at the current viewport's bottom
+      // in document coordinates. This avoids Safari's fixed-layer clipping.
+      if (window.matchMedia('(max-width: 600px)').matches) {
+        blur.style.position = 'absolute';
+        blur.style.top = (window.scrollY + window.innerHeight - blur.offsetHeight) + 'px';
+        blur.style.bottom = 'auto';
       } else {
+        blur.style.position = 'fixed';
+        blur.style.top = 'auto';
         blur.style.bottom = '0px';
       }
     }
