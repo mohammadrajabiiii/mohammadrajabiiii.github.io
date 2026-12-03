@@ -204,12 +204,26 @@ document.querySelectorAll('.dish').forEach(function (dish) {
     if (blur) {
       var distanceFromBottom = doc.scrollHeight - (window.scrollY + window.innerHeight);
       blur.style.opacity = distanceFromBottom <= 12 ? '0' : '1';
+
+      // Mobile browser chrome can shrink the visual viewport while the page
+      // continues behind it. Extend the fixed blur to the layout viewport edge.
+      if (window.visualViewport && window.matchMedia('(max-width: 600px)').matches) {
+        var viewport = window.visualViewport;
+        var viewportGap = Math.max(0, doc.clientHeight - (viewport.offsetTop + viewport.height));
+        blur.style.bottom = (-viewportGap) + 'px';
+      } else {
+        blur.style.bottom = '0px';
+      }
     }
   }
 
   window.addEventListener('load', updateBottomBlur);
   window.addEventListener('resize', updateBottomBlur);
   window.addEventListener('scroll', updateBottomBlur, { passive: true });
+  if (window.visualViewport) {
+    window.visualViewport.addEventListener('resize', updateBottomBlur);
+    window.visualViewport.addEventListener('scroll', updateBottomBlur);
+  }
   updateBottomBlur();
 })();
 
