@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta name="googlebot" content="noindex, nofollow">
+  <meta name="description" content="Mohammad Rajabi — Digital Designer, creative coder, and HCI researcher.">
+  <title>Mohammad Rajabi — Preview</title>
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="preload" href="/fonts/Geist.woff2" as="font" type="font/woff2" crossorigin>
+  <style>
+    @font-face {
+      font-family: Geist;
+      src: url("/fonts/Geist.woff2") format("woff2");
+      font-weight: 100 900;
+      font-display: swap;
+    }
+    * { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      padding: 5.5rem 2rem 3rem;
+      background: #fff;
+      color: #777;
+      font: 14px/1.55 Geist, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    main { width: min(100%, 760px); margin: 0 auto; }
+    a { color: inherit; text-decoration: none; }
+    a:hover { color: #111; }
+    a span { border-bottom: 1px solid #ddd; transition: border-color .2s; }
+    a:hover span { border-color: currentColor; }
+    header { margin-bottom: 4.5rem; }
+    h1 { margin: 0 0 .8rem; color: #151515; font-size: 1.05rem; font-weight: 500; }
+    .role { color: #999; }
+    .intro { max-width: 610px; margin-top: 1.7rem; color: #555; font-size: 1.13rem; line-height: 1.55; }
+    .intro p { margin: 0 0 .8rem; }
+    .intro strong { color: #171717; font-weight: 450; }
+    .section { margin-top: 4.2rem; }
+    .section-head { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; margin-bottom: 1.2rem; }
+    h2 { margin: 0; color: #999; font-size: .82rem; font-weight: 450; }
+    .all { font-size: .82rem; }
+    .writing { list-style: none; padding: 0; margin: 0; }
+    .writing li { display: flex; justify-content: space-between; gap: 1.5rem; padding: .48rem 0; }
+    .writing li a { color: #222; }
+    .writing time { flex: 0 0 auto; color: #aaa; font-size: .85rem; }
+    .work { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem 1.2rem; }
+    .project { min-width: 0; }
+    .project img { display: block; width: 100%; aspect-ratio: 1.55; object-fit: cover; background: #f1f1ef; margin-bottom: .8rem; }
+    .project-title { color: #1a1a1a; font-size: .98rem; }
+    .project-type { color: #999; font-size: .84rem; margin-left: .35rem; }
+    .project p { margin: .35rem 0 0; max-width: 34rem; color: #777; font-size: .9rem; }
+    .text-work { border-top: 1px solid #eee; padding: .85rem 0; }
+    .text-work:first-child { border-top: 0; padding-top: 0; }
+    .text-work strong { color: #222; font-weight: 450; }
+    .text-work p { margin: .2rem 0 0; color: #888; font-size: .9rem; }
+    .now { margin-top: 4.5rem; padding-top: 1.2rem; border-top: 1px solid #eee; color: #888; }
+    .now p { margin: 0; }
+    footer { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 5rem; color: #999; font-size: .85rem; }
+    footer .copy { margin-left: auto; }
+    @media (max-width: 600px) {
+      body { padding: 2.5rem 1.35rem 2rem; }
+      header { margin-bottom: 3.5rem; }
+      .intro { font-size: 1.05rem; }
+      .section { margin-top: 3.4rem; }
+      .work { grid-template-columns: 1fr; gap: 1.7rem; }
+      .project img { aspect-ratio: 1.65; }
+      .writing li { gap: .8rem; }
+      footer .copy { width: 100%; margin-left: 0; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Mohammad Rajabi <span class="role">— Digital Designer and HCI</span></h1>
+      <div class="intro">
+        <p>I work across <strong>digital design, creative coding, and physical computing</strong>.</p>
+        <p>I'm interested in interfaces, human behaviour, and the strange space between the digital and physical. Lately, I've been making small experiments, writing, and exploring audio-visual systems.</p>
+        <p>I'm a Digital Designer at <a href="https://a4.design" target="_blank" rel="noopener"><span>A4 Design House</span></a>, and a former HCI lecturer at <a href="https://khu.ac.ir/en" target="_blank" rel="noopener"><span>Kharazmi University</span></a>.</p>
+      </div>
+    </header>
+
+    <section class="section" aria-labelledby="writing-title">
+      <div class="section-head">
+        <h2 id="writing-title">Recent writing</h2>
+        <a class="all" href="/notes.html"><span>All notes ↗</span></a>
+      </div>
+      <ul class="writing">
+        <li><a href="/posts/protected-controlled-bravery.html"><span>Protected, Controlled Bravery</span></a></li>
+        <li><a href="/posts/finishing-the-melody.html"><span>Finishing the Melody (On Slow Tech)</span></a></li>
+        <li><a href="/posts/room-that-reacts.html"><span>A Room that Reacts (On Proxemic Interaction)</span></a></li>
+      </ul>
+    </section>
+
+    <section class="section" aria-labelledby="work-title">
+      <div class="section-head">
+        <h2 id="work-title">Selected work &amp; experiments</h2>
+        <a class="all" href="/playground.html"><span>Playground ↗</span></a>
+      </div>
+      <div class="work">
+        <article class="project">
+          <a href="/playground/belonging-machine.html">
+            <img src="/images/playground/belonging.jpeg" alt="The Belonging Machine">
+            <div><span class="project-title">The Belonging Machine</span><span class="project-type">— Interaction experiment</span></div>
+          </a>
+          <p>An interactive experiment about closeness, distance, and the feeling of belonging.</p>
+        </article>
+        <article class="project">
+          <div class="project-title">Tarang Cube Factory</div>
+          <span class="project-type">— Creative coding</span>
+          <p>A p5.js tool exploring a visual identity through generative forms and a flexible system.</p>
+        </article>
+      </div>
+      <div class="section" style="margin-top:2.5rem">
+        <div class="text-work">
+          <strong>Brand identity and digital design</strong>
+          <p>Selected work across Banket, Golrang Group, Bold, Motte, Noor Hospital, and Radwin.</p>
+        </div>
+        <div class="text-work">
+          <strong>Audio-visual experiments</strong>
+          <p>Small explorations with sound, code, sensors, and physical interaction.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="now">
+      <h2>Right now</h2>
+      <p>Based in Tehran. Working on this website, building a writing habit, reading fiction, and learning the melodica. Usually somewhere between design, HCI, and creative experiments.</p>
+    </section>
+
+    <footer>
+      <a href="https://www.instagram.com/mohammadrajabiiii" target="_blank" rel="noopener"><span>Instagram</span></a>
+      <a href="https://www.linkedin.com/in/mohammadrajabiiii" target="_blank" rel="noopener"><span>LinkedIn</span></a>
+      <a href="mailto:morajabiiii@gmail.com"><span>Email</span></a>
+      <span class="copy">© 2026 Mohammad Rajabi</span>
+    </footer>
+  </main>
+</body>
+</html>
