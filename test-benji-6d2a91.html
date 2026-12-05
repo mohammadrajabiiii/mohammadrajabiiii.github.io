@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta name="description" content="Mohammad Rajabi — digital designer, creative coder, and HCI researcher.">
+  <title>Mohammad Rajabi</title>
+  <link rel="icon" href="/favicon.png">
+  <style>
+    @font-face {
+      font-family: Geist;
+      src: url("/fonts/Geist.woff2") format("woff2");
+      font-weight: 100 900;
+      font-display: swap;
+    }
+    :root {
+      color-scheme: light;
+      --paper: #fdfdfc;
+      --ink: #171717;
+      --muted: #92918f;
+      --line: #e9e8e5;
+      --accent: #ff00aa;
+    }
+    * { box-sizing: border-box; }
+    html { background: var(--paper); }
+    body {
+      margin: 0;
+      padding: 92px 24px 72px;
+      background: var(--paper);
+      color: var(--ink);
+      font: 15px/1.65 Geist, Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      letter-spacing: -0.018em;
+      -webkit-font-smoothing: antialiased;
+    }
+    main { width: min(100%, 620px); margin: 0 auto; }
+    header { margin-bottom: 38px; }
+    h1 { margin: 0 0 7px; font-size: 15px; line-height: 1.4; font-weight: 600; letter-spacing: -0.025em; }
+    .updated { color: var(--muted); font-size: 12px; }
+    p { margin: 0 0 15px; }
+    a { color: inherit; text-decoration-color: #c9c7c3; text-decoration-thickness: 1px; text-underline-offset: 3px; transition: color .18s ease, text-decoration-color .18s ease; }
+    a:hover { color: var(--accent); text-decoration-color: currentColor; }
+    .intro { margin-bottom: 44px; }
+    .section { margin-top: 42px; }
+    h2 { margin: 0 0 15px; color: var(--muted); font-size: 12px; line-height: 1.4; font-weight: 500; }
+    .projects { display: grid; gap: 0; }
+    .project {
+      display: grid;
+      grid-template-columns: 28px minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 11px;
+      min-height: 51px;
+      border-top: 1px solid var(--line);
+      text-decoration: none;
+    }
+    .project:last-child { border-bottom: 1px solid var(--line); }
+    .mark {
+      display: grid; place-items: center;
+      width: 24px; height: 24px;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      color: #77736f;
+      background: #f7f6f4;
+      font-size: 11px; font-weight: 600;
+    }
+    .project-name { font-weight: 500; }
+    .project-note, .project-year { color: var(--muted); font-size: 12px; }
+    .project-year { white-space: nowrap; }
+    .writing { display: grid; gap: 0; }
+    .writing a {
+      display: flex; justify-content: space-between; gap: 18px;
+      padding: 8px 0;
+      border-bottom: 1px solid var(--line);
+      text-decoration: none;
+    }
+    .writing a:first-child { border-top: 1px solid var(--line); }
+    .writing time { color: var(--muted); font-size: 12px; white-space: nowrap; }
+    .writing .new { color: var(--accent); font-size: 10px; margin-left: 6px; }
+    .elsewhere { display: flex; flex-wrap: wrap; gap: 17px; }
+    .elsewhere a { font-size: 13px; }
+    footer { margin-top: 58px; padding-top: 15px; border-top: 1px solid var(--line); color: var(--muted); font-size: 12px; }
+    @media (max-width: 520px) {
+      body { padding: 58px 22px 48px; font-size: 14px; }
+      .intro { margin-bottom: 36px; }
+      .section { margin-top: 36px; }
+      .project { grid-template-columns: 26px minmax(0, 1fr); gap: 9px; padding: 7px 0; }
+      .project-year { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Mohammad Rajabi</h1>
+      <div class="updated">Updated 05 December 2026</div>
+    </header>
+
+    <section class="intro" aria-label="About">
+      <p>I’m a digital designer based in Tehran, working at <a href="https://a4.design" target="_blank" rel="noopener">A4 Design House</a>. I previously taught human–computer interaction at Kharazmi University.</p>
+      <p>My work moves between creative coding, physical computing, and audio-visual experiments. I’m interested in interfaces, human behaviour, and the strange relationships we build with technology. I also write about things I’m trying to understand.</p>
+      <p>You can find me on <a href="https://www.instagram.com/mohammadrajabiiii" target="_blank" rel="noopener">Instagram</a> and <a href="https://www.linkedin.com/in/mohammadrajabiiii" target="_blank" rel="noopener">LinkedIn</a>, or reach me at <a href="mailto:morajabiiii@gmail.com">email</a>.</p>
+    </section>
+
+    <section class="section">
+      <h2>Selected work</h2>
+      <div class="projects">
+        <a class="project" href="/playground/belonging-machine.html">
+          <span class="mark">↔</span>
+          <span><span class="project-name">The Belonging Machine</span><br><span class="project-note">An experiment in proximity and attachment</span></span>
+          <span class="project-year">2026</span>
+        </a>
+        <div class="project">
+          <span class="mark">T</span>
+          <span><span class="project-name">Tarang Cube Factory</span><br><span class="project-note">Creative coding · Generative identity</span></span>
+          <span class="project-year">2025</span>
+        </div>
+        <div class="project">
+          <span class="mark">B</span>
+          <span><span class="project-name">Banket</span><br><span class="project-note">Brand identity · Digital banking</span></span>
+          <span class="project-year">2025</span>
+        </div>
+        <div class="project">
+          <span class="mark">G</span>
+          <span><span class="project-name">Golrang Group</span><br><span class="project-note">Brand identity</span></span>
+          <span class="project-year">2024</span>
+        </div>
+        <div class="project">
+          <span class="mark">+</span>
+          <span><span class="project-name">Other identity work</span><br><span class="project-note">Bold, Motte, Noor, Radwin</span></span>
+          <span class="project-year">Selected</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Writing</h2>
+      <div class="writing">
+        <a href="/posts/protected-controlled-bravery.html"><span>Protected, Controlled Bravery <span class="new">NEW</span></span><time>Nov 2026</time></a>
+        <a href="/posts/finishing-the-melody.html"><span>Finishing the Melody</span><time>2026</time></a>
+        <a href="/posts/room-that-reacts.html"><span>A Room that Reacts</span><time>2026</time></a>
+        <a href="/posts/slow.html"><span>Slow</span><time>2026</time></a>
+        <a href="/notes.html"><span>All writing</span><span>↗</span></a>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Elsewhere</h2>
+      <div class="elsewhere">
+        <a href="/now.html">Now</a>
+        <a href="/playground.html">Experiments</a>
+        <a href="/info.html">About this site</a>
+      </div>
+    </section>
+
+    <footer>Made slowly in Tehran. <span style="color:var(--accent)">✳</span></footer>
+  </main>
+</body>
+</html>
