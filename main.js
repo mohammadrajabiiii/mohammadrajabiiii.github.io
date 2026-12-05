@@ -28,17 +28,9 @@ document.querySelectorAll('.mail-copy').forEach(function (link) {
 
 // hover / click sounds
 let audioCtx;
-function ensureAudio() {
-  if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-  if (audioCtx.state === 'suspended') audioCtx.resume();
-}
-['pointerdown', 'keydown', 'touchstart', 'wheel'].forEach(function (evt) {
-  window.addEventListener(evt, ensureAudio, { once: true, passive: true });
-});
+let pendingBlips = [];
 
-
-function blip({ freq = 1800, dur = 0.03, vol = 0.4, q = 0.8 } = {}) {
-  if (!audioCtx || audioCtx.state !== 'running') return;
+function playBlip({ freq = 1800, dur = 0.03, vol = 0.4, q = 0.8 } = {}) {
   const now = audioCtx.currentTime;
   const buffer = audioCtx.createBuffer(1, Math.max(1, audioCtx.sampleRate * dur), audioCtx.sampleRate);
   const data = buffer.getChannelData(0);
@@ -53,6 +45,40 @@ function blip({ freq = 1800, dur = 0.03, vol = 0.4, q = 0.8 } = {}) {
   noise.connect(filter); filter.connect(gain); gain.connect(audioCtx.destination);
   noise.start(now);
   noise.stop(now + dur);
+}
+
+function ensureAudio() {
+  const AudioContext = window.AudioContext || window.webkitAudioContext;
+  if (!AudioContext) return;
+
+  if (!audioCtx) audioCtx = new AudioContext();
+
+  if (audioCtx.state === 'running') {
+    pendingBlips.splice(0).forEach(playBlip);
+    return;
+  }
+
+  // Resume is requested directly from a real user gesture.
+  audioCtx.resume().then(function () {
+    if (audioCtx.state === 'running') pendingBlips.splice(0).forEach(playBlip);
+  }).catch(function () {
+    // Keep pending sounds; the next gesture will try to resume again.
+  });
+}
+
+// Keep these listeners active so a later gesture can retry if the browser
+// suspends the audio context or an earlier resume attempt is rejected.
+['pointerdown', 'keydown', 'touchstart', 'wheel'].forEach(function (evt) {
+  window.addEventListener(evt, ensureAudio, { passive: true });
+});
+
+function blip(options = {}) {
+  if (!audioCtx) return; // No sound until the visitor has interacted.
+  if (audioCtx.state === 'running') playBlip(options);
+  else {
+    if (pendingBlips.length >= 4) pendingBlips.shift();
+    pendingBlips.push(options);
+  }
 }
 document.querySelectorAll('a, .note-trigger').forEach(function (a) {
   a.addEventListener('mouseenter', function () { blip({ freq: 2200, dur: 0.02, vol: 0.12 }); });
