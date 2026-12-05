@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta name="description" content="Notes, fragments, and things I'm trying to understand — Mohammad Rajabi.">
+  <title>Notes — Mohammad Rajabi</title>
+  <link rel="icon" href="/favicon.png">
+  <style>
+    @font-face {
+      font-family: Geist;
+      src: url("/fonts/Geist.woff2") format("woff2");
+      font-weight: 100 900;
+      font-display: swap;
+    }
+    :root {
+      --paper: #fff;
+      --ink: #242321;
+      --body: #55534f;
+      --muted: #96938e;
+      --line: #e8e6e2;
+      --tag: #f4f3f0;
+      --accent: #d94b72;
+    }
+    * { box-sizing: border-box; }
+    html { background: var(--paper); scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      padding: 64px 24px 100px;
+      background: var(--paper);
+      color: var(--body);
+      font: 15px/1.7 Geist, Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      letter-spacing: -.012em;
+      -webkit-font-smoothing: antialiased;
+    }
+    main { width: min(100%, 690px); margin: 0 auto; }
+    a { color: inherit; text-decoration-color: #c9c6c0; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+    a:hover { color: var(--accent); text-decoration-color: currentColor; }
+    .topline { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 44px; font-size: 12px; color: var(--muted); }
+    .topline a { text-decoration: none; }
+    h1 { margin: 0 0 17px; color: var(--ink); font-size: 25px; line-height: 1.25; font-weight: 550; letter-spacing: -.04em; }
+    .intro { max-width: 590px; margin-bottom: 57px; }
+    .intro p { margin: 0 0 13px; }
+    .intro .small { margin-top: 20px; color: var(--muted); font-size: 13px; }
+    .feed-head { display: flex; justify-content: space-between; align-items: baseline; border-bottom: 1px solid var(--line); padding-bottom: 10px; margin-bottom: 4px; }
+    h2 { margin: 0; color: var(--ink); font-size: 13px; font-weight: 550; }
+    .count { color: var(--muted); font-size: 12px; }
+    article { padding: 26px 0 24px; border-bottom: 1px solid var(--line); }
+    .meta { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 7px; color: var(--muted); font-size: 12px; }
+    .dot { color: #c5c1ba; }
+    h3 { margin: 0 0 9px; color: var(--ink); font-size: 18px; line-height: 1.35; font-weight: 540; letter-spacing: -.025em; }
+    h3 a { text-decoration: none; }
+    .excerpt { margin: 0; max-width: 620px; }
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 15px; }
+    .tag { display: inline-block; padding: 2px 8px; border-radius: 3px; background: var(--tag); color: #77736d; font-size: 11px; line-height: 1.65; text-decoration: none; }
+    .tag:hover { background: #f0e8e9; color: var(--accent); }
+    .note { margin-top: 17px; padding: 12px 15px; border-left: 2px solid #e4b2bf; background: #fbf8f7; color: #68615e; font-size: 13px; }
+    .older { margin-top: 54px; }
+    .older h2 { padding-bottom: 10px; border-bottom: 1px solid var(--line); }
+    .older a { display: flex; justify-content: space-between; gap: 20px; padding: 11px 0; border-bottom: 1px solid var(--line); text-decoration: none; }
+    .older span:last-child { color: var(--muted); font-size: 12px; white-space: nowrap; }
+    footer { margin-top: 64px; padding-top: 14px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; color: var(--muted); font-size: 12px; }
+    @media (max-width: 560px) {
+      body { padding: 38px 20px 70px; font-size: 14px; }
+      .topline { margin-bottom: 36px; }
+      h1 { font-size: 23px; }
+      .intro { margin-bottom: 43px; }
+      article { padding: 22px 0; }
+      h3 { font-size: 17px; }
+      footer { gap: 12px; flex-wrap: wrap; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <nav class="topline"><a href="/index.html">← Mohammad Rajabi</a><span>Notes / A commonplace book</span></nav>
+
+    <section class="intro">
+      <h1>Notes</h1>
+      <p>A collection of thoughts, observations, fragments, and things I’m trying to understand. Some are personal, some come from reading, and some begin with a question that refuses to leave me alone.</p>
+      <p>I’m keeping this as a kind of commonplace book: a place to put things before they disappear, and to let unrelated ideas sit next to each other for a while.</p>
+      <p class="small">A small, growing archive. Written slowly, in Tehran.</p>
+    </section>
+
+    <section aria-label="Recent notes">
+      <div class="feed-head"><h2>Recent notes</h2><span class="count">12 entries</span></div>
+
+      <article>
+        <div class="meta"><time>November 2026</time><span class="dot">·</span><span>Personal reflection</span></div>
+        <h3><a href="/posts/protected-controlled-bravery.html">Protected, Controlled Bravery</a></h3>
+        <p class="excerpt">A passage from <em>Piranesi</em> that stayed with me, and a thought about how we approach other people, curiosity, and the risks of getting close.</p>
+        <div class="tags"><span class="tag">reading</span><span class="tag">Piranesi</span><span class="tag">connection</span><span class="tag">reflection</span></div>
+      </article>
+
+      <article>
+        <div class="meta"><time>2026</time><span class="dot">·</span><span>Reading notes</span></div>
+        <h3><a href="/posts/finishing-the-melody.html">Finishing the Melody <span style="color:var(--muted);font-weight:400">— On Slow Technology</span></a></h3>
+        <p class="excerpt">The things that stick in my mind from Hallnäs and Redström’s writing aren’t the whole philosophy. It’s the smaller things. The doorbell example, for one.</p>
+        <div class="tags"><span class="tag">HCI</span><span class="tag">slow technology</span><span class="tag">memory</span><span class="tag">sound</span></div>
+      </article>
+
+      <article>
+        <div class="meta"><time>2026</time><span class="dot">·</span><span>Reading notes</span></div>
+        <h3><a href="/posts/room-that-reacts.html">A Room that Reacts <span style="color:var(--muted);font-weight:400">— On Proxemic Interaction</span></a></h3>
+        <p class="excerpt">A response to a room that reacts to people and objects. It looks futuristic, but it still feels like something that exists only in a lab.</p>
+        <div class="tags"><span class="tag">HCI</span><span class="tag">proxemics</span><span class="tag">ubiquitous computing</span></div>
+      </article>
+
+      <article>
+        <div class="meta"><time>2026</time><span class="dot">·</span><span>Personal note</span></div>
+        <h3><a href="/posts/slow.html">Slow</a></h3>
+        <p class="excerpt">A difficult year moving too quickly. Trying to keep my head above water, making things in tiny pieces, slowly. Very slowly.</p>
+        <div class="tags"><span class="tag">time</span><span class="tag">making</span><span class="tag">Tehran</span><span class="tag">personal</span></div>
+      </article>
+
+      <article>
+        <div class="meta"><time>2026</time><span class="dot">·</span><span>Personal note</span></div>
+        <h3><a href="/posts/the-last-bus.html">The Last Bus</a></h3>
+        <p class="excerpt">Thinking about the old days: coming home from school, the bus ride, unplanned hangouts, and the ordinary things that used to make a day.</p>
+        <div class="tags"><span class="tag">memory</span><span class="tag">nostalgia</span><span class="tag">audio</span></div>
+      </article>
+
+      <article>
+        <div class="meta"><time>12 September 2026</time><span class="dot">·</span><span>Project note</span></div>
+        <h3><a href="/posts/the-ig-post.html">So I Made a Thing</a></h3>
+        <p class="excerpt">I posted an electronic project on Instagram, expecting it might be boring. Instead, it got an enormous amount of attention. That made me want to make more things.</p>
+        <div class="tags"><span class="tag">physical computing</span><span class="tag">making</span><span class="tag">belonging machine</span></div>
+      </article>
+
+      <article>
+        <div class="meta"><time>12 September 2026</time><span class="dot">·</span><span>Personal note</span></div>
+        <h3><a href="/posts/2pages-chair.html">Two Pages and a Chair</a></h3>
+        <p class="excerpt">I am now writing on my own website. A place I’ve wanted forever. It feels like a new home — even if only two pages are working and I don’t have a chair yet.</p>
+        <div class="tags"><span class="tag">this website</span><span class="tag">writing</span><span class="tag">beginnings</span></div>
+      </article>
+
+      <article>
+        <div class="meta"><time>2026</time><span class="dot">·</span><span>Personal essay</span></div>
+        <h3><a href="/posts/the-perfect-picture.html">The Perfect Picture</a></h3>
+        <p class="excerpt">Cold grass hills, Mongolian horses, cool wind, and swallows. A friendship described as a landscape, and the difficult fact that some things end.</p>
+        <div class="tags"><span class="tag">friendship</span><span class="tag">memory</span><span class="tag">photography</span></div>
+      </article>
+
+      <article>
+        <div class="meta"><time>2026</time><span class="dot">·</span><span>Personal essay</span></div>
+        <h3><a href="/posts/likable-not-lovable.html">Likable, Not Lovable</a></h3>
+        <p class="excerpt">A life lesson from the navy. On entering a place where everyone looks alike, and what happens to identity when individuality is temporarily stripped away.</p>
+        <div class="tags"><span class="tag">identity</span><span class="tag">military service</span><span class="tag">belonging</span></div>
+      </article>
+
+      <article>
+        <div class="meta"><time>2026</time><span class="dot">·</span><span>Observation</span></div>
+        <h3><a href="/posts/what-we-talk-about.html">What We Talk About Most Is What We’re Missing</a></h3>
+        <p class="excerpt">Everything people talk about is important. The things we return to can reveal what we miss, or the qualities we have worked hard to gain.</p>
+        <div class="tags"><span class="tag">psychology</span><span class="tag">observation</span><span class="tag">conversation</span></div>
+      </article>
+
+      <article>
+        <div class="meta"><time>2026</time><span class="dot">·</span><span>Exploration</span></div>
+        <h3><a href="/posts/thoughts-on-language.html">Thoughts on Language, Accent, and the Human Throat</a></h3>
+        <p class="excerpt">Why does my voice sound different when I switch languages? A small observation about articulation, muscle memory, and the physical act of speaking.</p>
+        <div class="tags"><span class="tag">language</span><span class="tag">voice</span><span class="tag">body</span></div>
+      </article>
+    </section>
+
+    <section class="older">
+      <h2>From the beginning</h2>
+      <a href="/posts/first-post.html"><span>ttt — the first post</span><span>The beginning ↗</span></a>
+    </section>
+
+    <footer><span>Made slowly in Tehran.</span><a href="/index.html">Back home ↑</a></footer>
+  </main>
+</body>
+</html>
