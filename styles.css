@@ -1504,6 +1504,19 @@ footer {
 }
 
 
+/* Images within individual notes */
+.post-image {
+  margin: calc(var(--lh) * 2) 0;
+}
+
+.post-image img {
+  display: block;
+  width: 100%;
+  max-width: 420px;
+  height: auto;
+  margin: 0 auto;
+}
+
 /* Hand-drawn image dividers */
 .image-divider {
   display: block;
