@@ -1,0 +1,13 @@
+create extension if not exists pgcrypto;
+create table if not exists public.reading_profiles(user_id uuid primary key references auth.users(id) on delete cascade,annual_goal integer not null default 20 check(annual_goal between 1 and 500),updated_at timestamptz not null default now());
+create table if not exists public.books(id uuid primary key default gen_random_uuid(),user_id uuid not null default auth.uid() references auth.users(id) on delete cascade,title text not null check(char_length(title) between 1 and 180),author text,status text not null default 'want' check(status in('reading','want','finished','paused')),current_page integer not null default 0 check(current_page>=0),total_pages integer check(total_pages is null or total_pages>0),rating numeric(2,1) check(rating is null or rating between .5 and 5),note text,cover_url text,openlibrary_key text,finished_on date,created_at timestamptz not null default now(),updated_at timestamptz not null default now());
+create table if not exists public.reading_sessions(id uuid primary key default gen_random_uuid(),user_id uuid not null default auth.uid() references auth.users(id) on delete cascade,book_id uuid not null references public.books(id) on delete cascade,pages_read integer not null default 0 check(pages_read>=0),current_page integer,note text,read_on date not null default current_date,created_at timestamptz not null default now());
+create index if not exists books_user_updated_idx on public.books(user_id,updated_at desc);
+create index if not exists sessions_user_date_idx on public.reading_sessions(user_id,read_on);
+alter table public.reading_profiles enable row level security; alter table public.books enable row level security; alter table public.reading_sessions enable row level security;
+create policy "own profile only" on public.reading_profiles for all to authenticated using(auth.uid()=user_id) with check(auth.uid()=user_id);
+create policy "own books only" on public.books for all to authenticated using(auth.uid()=user_id) with check(auth.uid()=user_id);
+create policy "own sessions only" on public.reading_sessions for all to authenticated using(auth.uid()=user_id) with check(auth.uid()=user_id and exists(select 1 from public.books b where b.id=book_id and b.user_id=auth.uid()));
+create or replace function public.touch_updated_at() returns trigger language plpgsql as $$ begin new.updated_at=now();return new;end;$$;
+create trigger books_touch before update on public.books for each row execute function public.touch_updated_at();
+create trigger profile_touch before update on public.reading_profiles for each row execute function public.touch_updated_at();
