@@ -316,3 +316,26 @@ document.querySelectorAll('.dish').forEach(function (dish) {
   window.setInterval(updateTime, 15000);
   window.setInterval(updateWeather, 30 * 60 * 1000);
 })();
+
+
+// Display GoatCounter pageview totals on the notes index
+(function () {
+  var counters = document.querySelectorAll('.post-views[data-path]');
+  if (!counters.length) return;
+
+  counters.forEach(function (el) {
+    var url = 'https://morajabi.goatcounter.com/counter/' + encodeURIComponent(el.dataset.path) + '.json';
+    fetch(url)
+      .then(function (response) {
+        if (!response.ok) throw new Error('Counter unavailable');
+        return response.json();
+      })
+      .then(function (data) {
+        if (typeof data.count !== 'string' && typeof data.count !== 'number') return;
+        el.textContent = data.count + (Number(data.count.replace(/,/g, '')) === 1 ? ' view' : ' views');
+      })
+      .catch(function () {
+        el.hidden = true;
+      });
+  });
+})();
