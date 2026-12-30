@@ -1578,6 +1578,11 @@ footer {
 
 
 /* View counts beside post dates */
+footer:has(.post-views) {
+  display: flex;
+  align-items: baseline;
+}
+
 .post-date {
   margin: 0;
 }
