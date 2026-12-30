@@ -318,7 +318,7 @@ document.querySelectorAll('.dish').forEach(function (dish) {
 })();
 
 
-// Display GoatCounter pageview totals on the notes index
+// Display GoatCounter pageview totals below individual post dates
 (function () {
   var counters = document.querySelectorAll('.post-views[data-path]');
   if (!counters.length) return;
