@@ -332,7 +332,8 @@ document.querySelectorAll('.dish').forEach(function (dish) {
       })
       .then(function (data) {
         if (typeof data.count !== 'string' && typeof data.count !== 'number') return;
-        el.textContent = data.count + (Number(data.count.replace(/,/g, '')) === 1 ? ' view' : ' views');
+        var count = String(data.count);
+        el.textContent = count + (Number(count.replace(/,/g, '')) === 1 ? ' view' : ' views');
       })
       .catch(function () {
         el.hidden = true;
