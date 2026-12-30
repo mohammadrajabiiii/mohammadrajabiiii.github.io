@@ -1575,3 +1575,13 @@ footer {
   }
 }
 
+
+
+/* View counts beneath notes */
+.notes .post-views {
+  display: block;
+  margin: -0.25em 0 0 2.15em;
+  color: #9e9d9c;
+  font-size: 0.88em;
+  line-height: 1.3;
+}
