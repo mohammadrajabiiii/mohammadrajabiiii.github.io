@@ -770,44 +770,7 @@ footer {
   font-style: italic;
 }
 
-.sidenote-wrap {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 12rem;
-  column-gap: 1.5rem;
-  align-items: start;
-}
 
-.sidenote-wrap > p:first-child {
-  grid-column: 1;
-  grid-row: 1;
-}
-
-.margin-note {
-  position: static;
-  grid-column: 2;
-  grid-row: 1;
-  width: auto;
-  margin: 0;
-  font-size: 0.92em;
-  line-height: var(--lh);
-  color: #9e9d9c;
-  /* muted, like a footnote */
-}
-
-@media (max-width: 1000px) {
-  .sidenote-wrap {
-    display: block;
-  }
-
-  .margin-note {
-    width: auto;
-    margin-top: var(--lh);
-    margin-bottom: var(--lh);
-    padding-left: 1em;
-    border-left: 2px solid #e2dfdc;
-    /* little bar when it drops inline */
-  }
-}
 
 
 .tracks {
