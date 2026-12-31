@@ -770,6 +770,10 @@ footer {
   font-style: italic;
 }
 
+.sidenote-wrap {
+  position: relative;
+}
+
 .margin-note {
   position: absolute;
   left: 100%;
